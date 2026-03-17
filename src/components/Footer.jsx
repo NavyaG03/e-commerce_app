@@ -8,16 +8,23 @@ import {
   MailOutline,
 } from "@mui/icons-material";
 import styled from "styled-components";
+import { mobile } from "../responsive";
 
-const Container = styled.div``;
+const Container = styled.div`
+display: flex;
+${mobile({flexDirection:"column"})}`
 const Left = styled.div`
   flex: 1;
   display: flex;
   padding: 20px;
   flex-direction: column;
 `;
-const Logo = styled.div``;
-const Desc = styled.div`
+const Logo = styled.h1`
+/* font-weight: bold; */
+/* font-size: 16px; */
+`
+
+const Desc = styled.p`
   margin: 20px 0px;
 `;
 const SocialContainer = styled.div`
@@ -37,6 +44,7 @@ const SocialIcon = styled.div`
 const Center = styled.div`
   flex: 1;
   padding: 20px;
+  ${mobile({display:"none"})}
 `;
 const Title = styled.h3`
   margin-bottom: 30px;
@@ -55,6 +63,7 @@ const ListItem = styled.li`
 const Right = styled.div`
   flex: 1;
   padding: 20px;
+  ${mobile({backgroundColor:"#fff8f8"})}
 `;
 const ContactItem = styled.div`
   margin-bottom: 20px;
@@ -62,14 +71,13 @@ const ContactItem = styled.div`
   align-items: center;
 `;
 const Payment = styled.div`
-  width: 100%;
-  padding: 10px 20px;
+  width: 50%;
+  padding: 10px 0;
   display: flex;
   align-items: center;
-  justify-content: center;
-  gap: 10px;
-  border-top: 1px solid #eee;
-  flex-wrap: wrap;
+  /* justify-content: center; */
+  gap: 15px;
+   /* flex-wrap: wrap; */
 `;
 const PaymentImg = styled.img`
   height: 30px;
@@ -77,10 +85,6 @@ const PaymentImg = styled.img`
 `;
 
 const paymentMethods = [
-  {
-    name: "Visa",
-    src: "https://upload.wikimedia.org/wikipedia/commons/thumb/5/5e/Visa_Inc._logo.svg/200px-Visa_Inc._logo.svg.png",
-  },
   {
     name: "Mastercard",
     src: "https://upload.wikimedia.org/wikipedia/commons/thumb/2/2a/Mastercard-logo.svg/200px-Mastercard-logo.svg.png",
@@ -138,23 +142,23 @@ export default function Footer() {
       <Right>
         <Title>Contact</Title>
         <ContactItem>
-          <Room />
+          <Room style={{marginRight:"10px"}}/>
           9104,Meera Bhawan,BITS Pilani
         </ContactItem>
-        <ContactItem>
-          <Phone />
+        <ContactItem >
+          <Phone style={{marginRight:"10px"}} />
           +91 9415427721
         </ContactItem>
         <ContactItem>
-          <MailOutline />
+          <MailOutline style={{marginRight:"10px"}} />
           navyalmgc@gmail.com
         </ContactItem>
-      </Right>
       <Payment>
         {paymentMethods.map((method) => (
           <PaymentImg key={method.name} src={method.src} alt={method.name} />
         ))}
       </Payment>
+      </Right>
     </Container>
   );
 }
